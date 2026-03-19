@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Farmers - ImbutoFresh</title>
+    <meta name="description"
+        content="Join ImbutoFresh and earn up to 2.5x more for your harvest with guaranteed markets and same-day MoMo payments.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imbuto-fresh-logo-horizontal.png">
+
+    <style>
+        /* Income Comparison Slider */
+        .comparison-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background-color: var(--white);
+        }
+
+        .comparison-container {
+            position: relative;
+            height: 400px;
+            display: flex;
+        }
+
+        .old-way,
+        .new-way {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: width 0.1s;
+        }
+
+        .old-way {
+            width: 50%;
+            background-color: #f87171;
+            color: white;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .new-way {
+            width: 100%;
+            background-color: var(--primary-green);
+            color: white;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .comp-value {
+            font-size: 4rem;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            line-height: 1;
+            margin: 1rem 0;
+        }
+
+        .new-way .comp-value {
+            color: var(--accent-gold);
+        }
+
+        .slider-handle {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background-color: white;
+            z-index: 10;
+            transform: translateX(-50%);
+            cursor: col-resize;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            color: var(--dark-green);
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: transform var(--transition-normal);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(232, 160, 32, 0.1);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* dashboard mockup */
+        .dashboard-mockup {
+            background-color: var(--dark-green);
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .mockup-img {
+            background-color: #111;
+            border-radius: 30px;
+            padding: 10px;
+            border: 8px solid #333;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Styles */
+        .registration-form {
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-md);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-mockup {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .comparison-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .old-way {
+                position: relative;
+                width: 100%;
+                padding: 2rem;
+            }
+
+            .new-way {
+                width: 100%;
+                text-align: left;
+                align-items: flex-start;
+                padding: 2rem;
+            }
+
+            .slider-handle {
+                display: none;
+            }
+
+            .comp-value {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header" id="header" style="background-color: var(--dark-green);">
+        <nav class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo" style="height: 80px; width: auto;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="farmers.html">For Farmers</a>
+                <a href="buyers.html">For Buyers</a>
+                <a href="produce.html">Produce Board</a>
+                <a href="contact.html">Contact</a>
+                <a href="buyers.html" class="btn btn-primary">Join as Buyer</a></div>
+            <div class="nav-actions">
+                <a href="#register" class="btn btn-primary">Join Network</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="farmers.html">For Farmers</a>
+        <a href="buyers.html">For Buyers</a>
+        <a href="produce.html">Produce Board</a>
+        <a href="contact.html">Contact</a>
+        <a href="#register" class="btn btn-primary" style="margin-top: 1rem;">Join
+            Network</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container reveal">
+            <h1 class="heading-xl">Empowering Rwanda's <span class="text-gold">Farmers</span></h1>
+            <p class="text-lg" style="max-width: 600px; margin: 0 auto; opacity: 0.9;">Stop guessing what the broker
+                will pay you. ImbutoFresh gives you an exact price before you even pull the harvest from the soil.</p>
+        </div>
+    </section>
+
+    <!-- Income Comparison Slider -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center;">
+                <h2 class="heading-md">The ImbutoFresh Difference</h2>
+                <p>See why over 500 farmers in Rwanda have stopped selling to middlemen.</p>
+            </div>
+
+            <div class="comparison-wrapper reveal reveal-delay-1">
+                <div class="comparison-container" id="compContainer">
+                    <!-- The New Way (Background) -->
+                    <div class="new-way">
+                        <h4
+                            style="color:white; font-family:var(--font-sans); text-transform:uppercase; letter-spacing:1px; font-size:0.875rem;">
+                            Selling to ImbutoFresh</h4>
+                        <div class="comp-value">RWF 250<span
+                                style="font-size:1.5rem; font-family:var(--font-sans);">/kg</span></div>
+                        <p style="opacity:0.9; margin:0;">Tomatoes · Paid instantly via MoMo</p>
+                    </div>
+
+                    <!-- The Old Way (Foreground sliding overlay) -->
+                    <div class="old-way" id="oldWayOverlay">
+                        <h4
+                            style="color:white; font-family:var(--font-sans); text-transform:uppercase; letter-spacing:1px; font-size:0.875rem;">
+                            Selling to Brokers</h4>
+                        <div class="comp-value">RWF 100<span
+                                style="font-size:1.5rem; font-family:var(--font-sans);">/kg</span></div>
+                        <p style="opacity:0.9; margin:0; min-width:300px;">Tomatoes · Paid in 2-3 weeks (if lucky)</p>
+                    </div>
+
+                    <div class="slider-handle" id="compSlider">
+                        <div class="slider-btn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section">
+        <div class="container">
+            <div class="reveal text-center" style="text-align: center; margin-bottom: 2rem;">
+                <h2 class="heading-md">Why Farmers Choose Us</h2>
+            </div>
+
+            <div class="benefits-grid reveal reveal-delay-1">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                    </div>
+                    <h3>Guaranteed Market</h3>
+                    <p class="text-sm">Never return home with unsold produce again. You only harvest what has already
+                        been ordered by buyers.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                    </div>
+                    <h3>Fair Fixed Prices</h3>
+                    <p class="text-sm">We cut out the brokers. You receive up to 60% of the final retail price,
+                        significantly increasing your household income.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <h3>Instant Payment</h3>
+                    <p class="text-sm">Stop waiting weeks for cash. ImbutoFresh deposits directly to your MTN MoMo
+                        account immediately upon drop-off.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>Free Registration</h3>
+                    <p class="text-sm">Zero fees to join our network. No smartphone needed — the system works perfectly
+                        on basic feature phones.</p>
+                </div>
+            </div>
+
+            <!-- SMS Mockup -->
+            <div class="dashboard-mockup reveal reveal-delay-2">
+                <div>
+                    <h2 class="heading-lg" style="color: var(--accent-gold);">Works on
+                        any phone.</h2>
+                    <p class="text-lg">Whether you have a smartphone for WhatsApp or a
+                        basic phone for SMS, you can
+                        connect to ImbutoFresh instantly.</p>
+                    <ul class="feature-list" style="margin-top: 2rem;">
+                        <li>
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg></div>
+                            <div>Get daily market prices via SMS</div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg></div>
+                            <div>Broadcast availability in Kinyarwanda</div>
+                        </li>
+                        <li>
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg></div>
+                            <div>Receive digital receipts directly</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mockup-img">
+                    <div
+                        style="background:#f4f4f5; height:350px; border-radius:20px; padding:15px; display:flex; flex-direction:column; gap:10px; font-family:sans-serif;">
+                        <div style="text-align:center; font-size:12px; color:#666; margin-bottom:10px;">Messages -
+                            ImbutoFresh (4654)</div>
+                        <div
+                            style="background:#e5e7eb; padding:10px; border-radius:10px; font-size:13px; align-self:flex-start; max-width:85%;">
+                            Hello Habimana. Tomorrow's market: Tomatoes are RWF 260/kg. How many are ready to be harvested?
+                        </div>
+                        <div
+                            style="background:#0284c7; color:white; padding:10px; border-radius:10px; font-size:13px; align-self:flex-end; max-width:85%;">
+                            I have 50kg
+                        </div>
+                        <div
+                            style="background:#e5e7eb; padding:10px; border-radius:10px; font-size:13px; align-self:flex-start; max-width:85%;">
+                            Confirmed. Harvest 50kg and bring them to Musanze center at 5:00 AM tomorrow morning. Payment:
+                            RWF 13,000 to MoMo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Crops & Map -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="reveal">
+                <h1 class="heading-xl">Join our 2,000+ Farmers</h1>
+                <p class="text-lg">Join Rwanda's largest agricultural network. Scale your farm,
+                    cut out middlemen, and
+                    secure daily payouts.</p>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+                    <div
+                        style="background:white; padding:1rem; border-radius:8px; display:flex; justify-content:space-between; box-shadow:var(--shadow-sm);">
+                        <strong style="color:var(--dark-green);">Tomatoes</strong><span>Musanze</span>
+                    </div>
+                    <div
+                        style="background:white; padding:1rem; border-radius:8px; display:flex; justify-content:space-between; box-shadow:var(--shadow-sm);">
+                        <strong style="color:var(--dark-green);">Irish Potatoes</strong><span>Rubavu</span>
+                    </div>
+                    <div
+                        style="background:white; padding:1rem; border-radius:8px; display:flex; justify-content:space-between; box-shadow:var(--shadow-sm);">
+                        <strong style="color:var(--dark-green);">Onions</strong><span>Musanze</span>
+                    </div>
+                    <div
+                        style="background:white; padding:1rem; border-radius:8px; display:flex; justify-content:space-between; box-shadow:var(--shadow-sm);">
+                        <strong style="color:var(--dark-green);">Carrots</strong><span>Nyagatare</span>
+                    </div>
+                    <div
+                        style="background:white; padding:1rem; border-radius:8px; display:flex; justify-content:space-between; box-shadow:var(--shadow-sm);">
+                        <strong style="color:var(--dark-green);">Beans</strong><span>Huye</span>
+                    </div>
+                    <div
+                        style="background:white; padding:1rem; border-radius:8px; display:flex; justify-content:space-between; box-shadow:var(--shadow-sm);">
+                        <strong style="color:var(--dark-green);">Bananas</strong><span>Huye</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-2" style="text-align: center;">
+                <div
+                    style="background: var(--white); padding: 3rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+                    <h3 style="color:var(--accent-gold); margin-bottom: 1rem;">Active
+                        Districts</h3>
+                    <!-- Placeholder Rwanda Map SVG -->
+                    <svg viewBox="0 0 100 100" width="100%" height="200" fill="none" stroke="var(--primary-green)"
+                        stroke-width="2">
+                        <!-- Very simplified abstraction of a map -->
+                        <path d="M20,50 Q30,20 60,30 T90,50 Q80,80 50,90 T20,50 Z" stroke-dasharray="2,2" />
+                        <!-- Highlighted connection nodes -->
+                        <circle cx="35" cy="40" r="4" fill="var(--accent-gold)" /> <!-- Rubavu marker -->
+                        <text x="35" y="32" font-size="6" fill="var(--dark-green)" text-anchor="middle">Rubavu</text>
+
+                        <circle cx="50" cy="30" r="4" fill="var(--accent-gold)" /> <!-- Musanze marker -->
+                        <text x="50" y="22" font-size="6" fill="var(--dark-green)" text-anchor="middle">Musanze</text>
+
+                        <circle cx="75" cy="40" r="4" fill="var(--accent-gold)" /> <!-- Nyagatare marker -->
+                        <text x="75" y="32" font-size="6" fill="var(--dark-green)" text-anchor="middle">Nyagatare</text>
+
+                        <circle cx="55" cy="55" r="5" fill="var(--primary-green)" stroke="var(--accent-gold)"
+                            stroke-width="2" /> <!-- Kigali central hub -->
+                        <text x="55" y="70" font-size="7" font-weight="bold" fill="var(--primary-green)"
+                            text-anchor="middle">Kigali Hub</text>
+                    </svg>
+                    <p style="margin-top: 1rem; font-size: 0.875rem;">Currently spanning Northern and Eastern provinces,
+                        with planned expansion to Southern province by 2027.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="section" id="register">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="heading-md">Join the Platform Today</h2>
+                <p>Fill out this form, and it will be sent directly to our registration team via WhatsApp.</p>
+            </div>
+
+            <div class="registration-form reveal reveal-delay-1" id="farmerForms">
+                <div style="display:flex; gap:10px; margin-bottom: 2rem; justify-content:center;">
+                    <button id="showRegForm" class="btn btn-secondary active-tab" style="padding: 10px 20px;">New Farmer
+                        Registration</button>
+                    <button id="showHarvestForm" class="btn btn-secondary" style="padding: 10px 20px;">List My
+                        Harvest</button>
+                </div>
+
+                <!-- Registration Form -->
+                <form class="wa-form" id="registrationForm">
+                    <input type="hidden" name="type" value="New_Farmer_Registration">
+
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input type="text" id="name" name="Full_Name" class="form-control" required
+                            placeholder="E.g., Celestin Nkurunziza">
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label" for="phone">WhatsApp Phone Number</label>
+                        <input type="tel" id="phone" name="Phone" class="form-control" required placeholder="078...">
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label" for="momo">MoMo Number (if different)</label>
+                        <input type="tel" id="momo" name="MoMo_Number" class="form-control" placeholder="078...">
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label" for="district">District</label>
+                        <select id="district" name="District" class="form-control" required>
+                            <option value="">Select District</option>
+                            <option value="Musanze">Musanze</option>
+                            <option value="Nyagatare">Nyagatare</option>
+                            <option value="Rubavu">Rubavu</option>
+                            <option value="Huye">Huye</option>
+                            <option value="Kayonza">Kayonza</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label">Main Crops You Grow</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-label"><input type="checkbox" name="Crops" value="Tomatoes">
+                                Tomatoes</label>
+                            <label class="checkbox-label"><input type="checkbox" name="Crops" value="Potatoes"> Irish
+                                Potatoes</label>
+                            <label class="checkbox-label"><input type="checkbox" name="Crops" value="Onions">
+                                Onions</label>
+                            <label class="checkbox-label"><input type="checkbox" name="Crops" value="Carrots">
+                                Carrots</label>
+                            <label class="checkbox-label"><input type="checkbox" name="Crops" value="Beans">
+                                Beans</label>
+                            <label class="checkbox-label"><input type="checkbox" name="Crops" value="Bananas">
+                                Bananas</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label" for="quantity">Estimated Weekly Output (kgs)</label>
+                        <input type="number" id="quantity" name="Estimated_KG_per_week" class="form-control" required
+                            placeholder="e.g. 100">
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label" for="notes">Additional Notes</label>
+                        <textarea id="notes" name="Notes" class="form-control" rows="3"
+                            placeholder="Any special certifications or info?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-whatsapp" style="width: 100%; margin-top: 1rem;">
+                        Send Registration via WhatsApp
+                    </button>
+                </form>
+
+                <!-- Harvest Listing Form -->
+                <form class="wa-form" id="harvestForm" style="display:none;">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" name="Farmer_Name" class="form-control" required
+                            placeholder="Already registered name">
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label">Produce Available</label>
+                        <select name="Product" class="form-control" required>
+                            <option value="">Select Produce</option>
+                            <option value="Tomatoes">Tomatoes</option>
+                            <option value="Carrots">Carrots</option>
+                            <option value="Irish Potatoes">Irish Potatoes</option>
+                            <option value="Beans">Beans</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Bananas">Bananas</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="farmerName">Full Name</label>
+                        <input type="text" id="farmerName" placeholder="Enter your name"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="farmerPhone">MoMo Number</label>
+                        <input type="tel" id="farmerPhone" placeholder="078..."
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="farmerNotes">Notes (Crops/Quantity)</label>
+                        <textarea id="farmerNotes" placeholder="Any other details..."
+                            rows="3"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-top:1rem;">
+                        <label class="form-label">Message / Details</label>
+                        <textarea name="Details" class="form-control" rows="3"
+                            placeholder="E.g. Grade A large tomatoes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">List Harvest
+                        Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer Reused -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+                        <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo"
+                            style="height: 70px; width: auto;">
+                    </a>
+                    <p style="opacity: 0.8; max-width: 300px;">Rwanda's premier
+                        farm-to-table marketplace. Connecting
+                        smallholder farmers to buyers directly, bringing fairness and freshness back to food.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="farmers.html">For Farmers</a></li>
+                        <li><a href="buyers.html">For Buyers</a></li>
+                        <li><a href="produce.html">Live Produce</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <ul style="opacity: 0.8;">
+                        <li>KG 11 Avenue, Kigali</li>
+                        <li>+250 788 000 000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ImbutoFresh Ltd. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/250788000000" target="_blank" class="floating-whatsapp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.393.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22.06c-1.571 0-3.1-.409-4.453-1.18l-5.463 1.436 1.467-5.328c-.85-1.401-1.3-3.027-1.3-4.686 0-5.487 4.464-9.952 9.953-9.952 5.485 0 9.946 4.462 9.946 9.952 0 5.49-4.464 9.957-9.953 9.957z" />
+        </svg>
+    </a>
+
+    <button class="back-to-top" id="backToTop"><svg viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h6v8h4v-8h6z" />
+        </svg></button>
+
+    <script src="main.js"></script>
+    <script src="airtable-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const regForm = document.getElementById('registrationForm');
+            const harvestForm = document.getElementById('harvestForm');
+            const showRegBtn = document.getElementById('showRegForm');
+            const showHarvestBtn = document.getElementById('showHarvestForm');
+
+            // Tab toggling
+            showRegBtn.addEventListener('click', () => {
+                regForm.style.display = 'block';
+                harvestForm.style.display = 'none';
+                showRegBtn.classList.add('active-tab');
+                showHarvestBtn.classList.remove('active-tab');
+            });
+
+            showHarvestBtn.addEventListener('click', () => {
+                regForm.style.display = 'none';
+                harvestForm.style.display = 'block';
+                showHarvestBtn.classList.add('active-tab');
+                showRegBtn.classList.remove('active-tab');
+            });
+
+            // Handle Registration Submission
+            if (regForm) {
+                regForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const submitBtn = regForm.querySelector('button[type="submit"]');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Sending...';
+
+                    try {
+                        const formData = new FormData(regForm);
+                        const crops = [];
+                        regForm.querySelectorAll('input[name="Crops"]:checked').forEach(cb => crops.push(cb.value));
+
+                        const data = {
+                            "Full_Name": formData.get('Full_Name'),
+                            "Phone_Number": formData.get('Phone'),
+                            "MoMo_Number": formData.get('MoMo_Number') || formData.get('Phone'),
+                            "District": formData.get('District'),
+                            "Main_Crops": crops,
+                            "Weekly_Qty_kg": parseInt(formData.get('Estimated_KG_per_week')),
+                            "Notes": formData.get('Notes'),
+                            "Registration_Date": new Date().toISOString().split('T')[0],
+                            "Status": "Active"
+                        };
+
+                        await submitToAirtable('FARMERS', data);
+
+                        regForm.innerHTML = `<div style="text-align:center; padding: 2rem;"><h3>✅ Registration Sent!</h3><p>We will contact you via WhatsApp soon.</p></div>`;
+                    } catch (error) {
+                        alert('Error: ' + error.message);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Send Registration';
+                    }
+                });
+            }
+
+            // Handle Harvest Submission
+            if (harvestForm) {
+                harvestForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const submitBtn = harvestForm.querySelector('button[type="submit"]');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Listing...';
+
+                    try {
+                        const formData = new FormData(harvestForm);
+                        const data = {
+                            "Farmer_Name": formData.get('Farmer_Name'),
+                            "Produce_Type": formData.get('Product'),
+                            "Quantity_kg": parseInt(formData.get('Quantity')),
+                            "Expected_Harvest_Date": formData.get('Harvest_Date'),
+                            "Notes/Details": formData.get('Details'),
+                            "Status": "Submitted"
+                        };
+
+                        await submitToAirtable('FARMER_LISTINGS', data);
+
+                        harvestForm.innerHTML = `<div style="text-align:center; padding: 2rem;"><h3>🚀 Harvest Listed!</h3><p>Thank you! Our buyers will contact you once prices are confirmed.</p></div>`;
+                    } catch (error) {
+                        alert('Error: ' + error.message);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'List Harvest Now';
+                    }
+                });
+            }
+        });
+    </script>
+    <style>
+        .active-tab {
+            background: var(--primary-green) !important;
+            color: white !important;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+
+    // Income Comparison Slider Logic (Vanilla JS)
+    const container = document.getElementById('compContainer');
+    const overlay = document.getElementById('oldWayOverlay');
+    const handle = document.getElementById('compSlider');
+    let isDragging = false;
+
+    if (container && overlay && handle && window.innerWidth > 768) {
+    // Init at 50%
+    overlay.style.width = '50%';
+    handle.style.left = '50%';
+
+    const moveSlider = (clientX) => {
+    const rect = container.getBoundingClientRect();
+    let x = clientX - rect.left;
+    if (x < 0) x=0; if (x> rect.width) x = rect.width;
+
+        const percentage = (x / rect.width) * 100;
+        overlay.style.width = percentage + '%';
+        handle.style.left = percentage + '%';
+        };
+
+        // Mouse events
+        handle.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => {
+        if (isDragging) moveSlider(e.clientX);
+        });
+
+        // Touch events
+        handle.addEventListener('touchstart', () => isDragging = true);
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => {
+        if (isDragging) {
+        // e.preventDefault();
+        moveSlider(e.touches[0].clientX);
+        }
+        }, { passive: false });
+        }
+        });
+        </script>
+</body>
+
+</html>

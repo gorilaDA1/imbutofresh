@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - ImbutoFresh</title>
+    <meta name="description"
+        content="Learn about the story, mission, and team behind ImbutoFresh — Rwanda's premier farm-to-table marketplace.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imbuto-fresh-logo-horizontal.png">
+
+    <style>
+        /* Mission Cards */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .mission-card {
+            background-color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-bg-icon {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            opacity: 0.03;
+            color: var(--primary-green);
+        }
+
+        /* Company Timeline */
+        .timeline-container {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            position: relative;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: rgba(26, 107, 60, 0.2);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-node {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-node::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white);
+            border: 4px solid var(--accent-gold);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left-node {
+            left: 0;
+            text-align: right;
+        }
+
+        .right-node {
+            left: 50%;
+            text-align: left;
+        }
+
+        .right-node::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: inline-block;
+            width: 100%;
+        }
+
+        .timeline-date {
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .team-member {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-normal);
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .member-photo {
+            height: 300px;
+            background-color: var(--neutral-cream);
+            background-size: cover;
+            background-position: center top;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .placeholder-avatar {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            color: rgba(0, 0, 0, 0.1);
+        }
+
+        .member-info {
+            padding: 2rem;
+        }
+
+        .member-info h3 {
+            margin-bottom: 0.25rem;
+            font-family: var(--font-sans);
+        }
+
+        .member-role {
+            color: var(--primary-green);
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Press & Certs */
+        .cert-grid {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .cert-badge {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .cert-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--dark-green);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+
+            .timeline-node {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                text-align: left;
+            }
+
+            .left-node::after,
+            .right-node::after {
+                left: 21px;
+            }
+
+            .left-node {
+                left: 0;
+            }
+
+            .right-node {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header" id="header" style="background-color: var(--dark-green);">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo" style="height: 80px; width: auto;">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="farmers.html">For Farmers</a>
+                <a href="buyers.html">For Buyers</a>
+                <a href="produce.html">Produce Board</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="buyers.html" class="btn btn-primary">Order Now</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="farmers.html">For Farmers</a>
+        <a href="buyers.html">For Buyers</a>
+        <a href="produce.html">Produce Board</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Hero Story -->
+    <section class="page-hero">
+        <div class="container reveal">
+            <h1 class="heading-xl">Our <span class="text-gold">Story</span></h1>
+            <div style="max-width: 800px; margin: 2rem auto 0; text-align: left; opacity: 0.9;">
+                <p class="text-lg">ImbutoFresh was born in Kigali in 2026 from a simple observation: Rwanda's farmers
+                    work incredibly hard, yet often live in poverty while city restaurants pay premium prices for
+                    vegetables.</p>
+                <p class="text-lg">The problem wasn't supply or demand. The problem was the six layers of middlemen
+                    sitting between the farm gate and the kitchen door.</p>
+                <p class="text-lg">We started by connecting just 5 farmers in Musanze directly via WhatsApp to one
+                    restaurant in Kimihurura. Today, we're building the digital back-office for Rwanda's entire
+                    agricultural sector.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Vision Values -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center;">
+                <h2 class="heading-md">What drives us forward</h2>
+            </div>
+
+            <div class="mission-grid reveal reveal-delay-1">
+                <div class="mission-card">
+                    <svg class="card-bg-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 22h20L12 2zm0 3.8l7.2 14.2H4.8L12 5.8z" />
+                    </svg>
+                    <div style="margin-bottom: 2rem;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--accent-gold)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="6" />
+                            <circle cx="12" cy="12" r="2" />
+                        </svg></div>
+                    <h3 class="heading-sm" style="margin-bottom: 1rem;">Our Mission</h3>
+                    <p>To eliminate agricultural exploitation by connecting rural producers directly to urban commercial
+                        demand using accessible technology.</p>
+                </div>
+
+                <div class="mission-card">
+                    <svg class="card-bg-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10" />
+                    </svg>
+                    <div style="margin-bottom: 2rem;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--primary-green)" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg></div>
+                    <h3 class="heading-sm" style="margin-bottom: 1rem;">Our Vision</h3>
+                    <p>A resilient African food system where zero food is wasted post-harvest, and every farmer earns a
+                        dignified, middle-class income.</p>
+                </div>
+
+                <div class="mission-card" style="background: var(--dark-green); color: white;">
+                    <svg class="card-bg-icon" style="color:white;" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <div style="margin-bottom: 2rem;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--accent-gold)" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg></div>
+                    <h3 class="heading-sm" style="margin-bottom: 1rem; color: white;">Core Values</h3>
+                    <ul style="text-align: left; display: inline-block; opacity: 0.9;">
+                        <li><strong style="color:var(--accent-gold);">1.</strong> Farmer First always</li>
+                        <li><strong style="color:var(--accent-gold);">2.</strong> Radical Transparency</li>
+                        <li><strong style="color:var(--accent-gold);">3.</strong> Simple Tech, Real Impact</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center;">
+                <h2 class="heading-md">The Journey So Far</h2>
+            </div>
+
+            <div class="timeline-container reveal reveal-delay-1">
+                <div class="timeline-node left-node">
+                    <div class="timeline-content">
+                        <div class="timeline-date">January 2026</div>
+                        <h4>Idea Conceived</h4>
+                        <p class="text-sm">Founding team interviewed 50 farmers in Musanze to understand why tomatoes
+                            were rotting in fields while Kigali faced shortages.</p>
+                    </div>
+                </div>
+                <div class="timeline-node right-node">
+                    <div class="timeline-content">
+                        <div class="timeline-date">February 2026</div>
+                        <h4>First Delivery</h4>
+                        <p class="text-sm">We moved 100kg of Irish Potatoes using a borrowed pickup truck, paying the
+                            farmer via MoMo right at the farm gate.</p>
+                    </div>
+                </div>
+                <div class="timeline-node left-node">
+                    <div class="timeline-content">
+                        <div class="timeline-date">March 2026</div>
+                        <h4>WhatsApp Bot Launched</h4>
+                        <p class="text-sm">Deployed our custom WhatsApp ordering system, allowing 100 farmers to
+                            broadcast their inventory without internet data.</p>
+                    </div>
+                </div>
+                <div class="timeline-node right-node">
+                    <div class="timeline-content">
+                        <div class="timeline-date">April 2026</div>
+                        <h4>Seed Grant Secured</h4>
+                        <p class="text-sm">Awarded funding from the Rwanda Development Board (RDB) to scale our
+                            collection center infrastructure in Northern province.</p>
+                    </div>
+                </div>
+                <div class="timeline-node left-node">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Today</div>
+                        <h4>500+ Farmers Strong</h4>
+                        <p class="text-sm">Currently moving 5+ tons of fresh produce weekly across Kigali, increasing
+                            farmer incomes by an average of 150%.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center;">
+                <h2 class="heading-md">Meet the Team</h2>
+                <p>Combining agricultural expertise with deep technical roots.</p>
+            </div>
+
+            <div class="team-grid reveal reveal-delay-1">
+                <!-- Founder -->
+                <div class="team-member">
+                    <div class="member-photo">
+                        <svg class="placeholder-avatar" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <div class="member-info">
+                        <h3>Jean-Paul Ndoli</h3>
+                        <span class="member-role">Founder & CEO</span>
+                        <p class="text-sm">Grew up on a bean farm in Huye. Former software engineer at a major
+                            Pan-African fintech company.</p>
+                    </div>
+                </div>
+
+                <!-- Logistics -->
+                <div class="team-member">
+                    <div class="member-photo">
+                        <svg class="placeholder-avatar" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <div class="member-info">
+                        <h3>Solange Uwimana</h3>
+                        <span class="member-role">Head of Logistics</span>
+                        <p class="text-sm">Over 10 years experience managing complex cold-chain supply routes across
+                            East Africa.</p>
+                    </div>
+                </div>
+
+                <!-- Tech -->
+                <div class="team-member">
+                    <div class="member-photo">
+                        <svg class="placeholder-avatar" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                    <div class="member-info">
+                        <h3>Eric Murenzi</h3>
+                        <span class="member-role">Lead Engineer</span>
+                        <p class="text-sm">Specialist in USSD and low-bandwidth WhatsApp integrations. Built the
+                            ImbutoFresh transaction engine.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section section-dark">
+        <div class="container text-center reveal">
+            <h2 class="heading-sm" style="color:var(--accent-gold);">Recognized & Backed By</h2>
+
+            <div class="cert-grid">
+                <div class="cert-badge">
+                    <div class="cert-icon">🇷🇼</div>
+                    <h4 style="color:white; font-family:var(--font-sans);">RDB Registered</h4>
+                    <p class="text-sm" style="opacity:0.8;">Fully licensed corporation in Rwanda.</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg></div>
+                    <h4 style="color:white; font-family:var(--font-sans);">MTN MoMo API</h4>
+                    <p class="text-sm" style="opacity:0.8;">Verified enterprise disbursement partner.</p>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🌱</div>
+                    <h4 style="color:white; font-family:var(--font-sans);">MINAGRI</h4>
+                    <p class="text-sm" style="opacity:0.8;">Working alongside national agri-initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer Reused -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+                        <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo"
+                            style="height: 70px; width: auto;">
+                    </a>
+                    <p style="opacity: 0.8; max-width: 300px;">Rwanda's premier
+                        farm-to-table marketplace. Connecting
+                        smallholder farmers to buyers directly, bringing fairness and freshness back to food.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="farmers.html">For Farmers</a></li>
+                        <li><a href="buyers.html">For Buyers</a></li>
+                        <li><a href="produce.html">Live Produce</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <ul style="opacity: 0.8;">
+                        <li>KG 11 Avenue, Kigali</li>
+                        <li>+250 788 000 000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ImbutoFresh Ltd. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/250788000000" target="_blank" class="floating-whatsapp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.393.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22.06c-1.571 0-3.1-.409-4.453-1.18l-5.463 1.436 1.467-5.328c-.85-1.401-1.3-3.027-1.3-4.686 0-5.487 4.464-9.952 9.953-9.952 5.485 0 9.946 4.462 9.946 9.952 0 5.49-4.464 9.957-9.953 9.957z" />
+        </svg>
+    </a>
+
+    <button class="back-to-top" id="backToTop"><svg viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h6v8h4v-8h6z" />
+        </svg></button>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

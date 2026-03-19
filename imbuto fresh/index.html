@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImbutoFresh - Rwanda's Farm to Table Marketplace</title>
+    <meta name="description"
+        content="ImbutoFresh connects Rwandan farmers directly with buyers. Fresh produce, fair prices, fast delivery.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imbuto-fresh-logo-horizontal.png">
+
+    <style>
+        /* Page Specific Styles */
+        .hero {
+            min-height: 100vh;
+            background-color: var(--dark-green);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            overflow: hidden;
+        }
+
+        /* Subtle background pattern */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 80% 20%, rgba(26, 107, 60, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 10% 80%, rgba(232, 160, 32, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            color: var(--neutral-cream);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-box h4 {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.25rem;
+            font-family: var(--font-sans);
+        }
+
+        .stat-box p {
+            font-size: 0.875rem;
+            color: var(--white);
+            opacity: 0.8;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* WhatsApp Phone Mockup */
+        .phone-mockup {
+            width: 320px;
+            height: 650px;
+            background-color: #111;
+            border-radius: 40px;
+            border: 12px solid #333;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #333;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            background-color: #efeae2;
+            /* WA chat bg color */
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wa-header {
+            background-color: #075E54;
+            color: white;
+            padding: 35px 15px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wa-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wa-chat {
+            flex: 1;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: hidden;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M10,10 L90,90 M90,10 L10,90" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></svg>');
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            position: relative;
+            animation: popup 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.9) translateY(10px);
+        }
+
+        .msg-received {
+            background-color: white;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        .msg-sent {
+            background-color: #dcf8c6;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+        }
+
+        .msg-time {
+            font-size: 0.65rem;
+            color: rgba(0, 0, 0, 0.5);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        @keyframes popup {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Marquee */
+        .marquee-container {
+            background-color: var(--accent-gold);
+            color: var(--dark-green);
+            padding: 1rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+            font-weight: 600;
+            font-size: 1.125rem;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-item {
+            display: inline-block;
+            margin-right: 3rem;
+        }
+
+        .marquee-dot {
+            display: inline-block;
+            margin-right: 3rem;
+            transform: translateY(-3px);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background-color: var(--white);
+        }
+
+        .flow-diagram {
+            background-color: var(--neutral-cream);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            margin-top: 3rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .flow-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .flow-step {
+            text-align: center;
+            z-index: 2;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            width: 150px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .flow-step.highlight {
+            background-color: var(--primary-green);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .flow-step h5 {
+            margin-bottom: 0.5rem;
+        }
+
+        .flow-arrow {
+            flex: 1;
+            height: 2px;
+            background-color: rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin: 0 1rem;
+        }
+
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 8px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .flow-price {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .flow-price.good {
+            background-color: var(--whatsapp-green);
+            color: var(--dark-green);
+        }
+
+        /* How It Works Cards */
+        .step-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step-card {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            transition: all var(--transition-normal);
+            border-top: 4px solid transparent;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-top-color: var(--accent-gold);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-gold);
+            color: var(--dark-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-md);
+            font-family: var(--font-serif);
+        }
+
+        .step-card h3 {
+            margin: 1rem 0;
+            font-size: 1.25rem;
+        }
+
+        /* Split Sections (Farmer / Buyer) */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .split-pane {
+            padding: 6rem 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-farmer {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .split-farmer h2 {
+            color: var(--accent-gold);
+        }
+
+        .split-buyer {
+            background-color: var(--neutral-cream);
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            color: var(--accent-gold);
+            margin-top: 4px;
+        }
+
+        .split-buyer .feature-icon {
+            color: var(--primary-green);
+        }
+
+        /* Impact Numbers */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .impact-card {
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+        }
+
+        .impact-card h2 {
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            font-family: var(--font-sans);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        /* Testimonials Carousel */
+        .testimonial-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto 0;
+            overflow: hidden;
+            padding-bottom: 3rem;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform var(--transition-slow);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .quote-icon {
+            color: var(--accent-gold);
+            opacity: 0.3;
+            margin-bottom: -1rem;
+        }
+
+        .carousel-slide p {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin: 2rem 0;
+            color: var(--text-dark);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--neutral-cream);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231A6B3C"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-text h5 {
+            margin: 0;
+            font-family: var(--font-sans);
+        }
+
+        .author-text span {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        .carousel-nav {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(26, 107, 60, 0.2);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dot.active {
+            background-color: var(--primary-green);
+            transform: scale(1.2);
+        }
+
+        /* Partners */
+        .partners-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+            opacity: 0.6;
+            filter: grayscale(100%);
+            transition: all var(--transition-normal);
+        }
+
+        .partners-row:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        .partner-logo {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* Newsletter */
+        .newsletter-box {
+            background-color: var(--primary-green);
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            text-align: center;
+            color: white;
+            margin: -4rem auto 4rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: var(--shadow-lg);
+            max-width: 900px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            max-width: 500px;
+            margin-inline: auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-full);
+            border: none;
+            outline: none;
+            font-family: var(--font-sans);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-content p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .split-section {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .flow-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .flow-arrow {
+                width: 2px;
+                height: 30px;
+                margin: 0;
+            }
+
+            .flow-arrow::after {
+                top: 100%;
+                left: -4px;
+                border-top: 8px solid rgba(0, 0, 0, 0.1);
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-bottom: none;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-logo">
+            <svg viewBox="0 0 24 24" fill="var(--accent-gold)">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+            </svg>
+            <h2 style="color: white; font-family: var(--font-serif);">ImbutoFresh</h2>
+        </div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo" style="height: 80px; width: auto;">
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="farmers.html">For Farmers</a>
+                <a href="buyers.html">For Buyers</a>
+                <a href="produce.html">Produce Board</a>
+                <a href="about.html">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="buyers.html" class="btn btn-primary">Order Now</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="nav-links" style="display:flex;">
+            <a href="index.html">Home</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="farmers.html">For Farmers</a>
+            <a href="buyers.html">For Buyers</a>
+            <a href="produce.html">Produce Board</a>
+            <a href="about.html">About</a>
+            <a href="buyers.html" class="btn btn-primary" style="margin-top: 1rem;">Order
+                Now</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero section-dark">
+        <div class="container hero-container">
+            <div class="hero-content reveal">
+                <h1 class="heading-xl">Rwanda's Food.<br>Reimagined.</h1>
+                <p>Fresh from the farm. Fair to the farmer. Fast to your kitchen. The premier
+                    agri-tech marketplace
+                    connecting local growers directly to Kigali's restaurants, hotels, and households.</p>
+
+                <div style="display:flex; gap:1rem;">
+                    <a href="buyers.html" class="btn btn-primary">Shop Fresh Produce</a>
+                    <a href="farmers.html" class="btn btn-secondary">Join as Farmer</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <h4>500+</h4>
+                        <p>Active Farmers</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>24hr</h4>
+                        <p>Farm to Door</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>95%</h4>
+                        <p>Goes to Farmer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image reveal reveal-delay-2">
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="wa-header">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            <div class="wa-avatar">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--dark-green)">
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                                </svg>
+                            </div>
+                            <div style="line-height:1.2;">
+                                <span style="font-weight:bold; font-size:0.9rem;">ImbutoFresh Orders</span><br>
+                                <span style="font-size:0.7rem; opacity:0.8;">Online</span>
+                            </div>
+                        </div>
+                        <div class="wa-chat">
+                            <div class="msg msg-received" style="animation-delay: 1s;">
+                                Hello! Welcome to ImbutoFresh. What would you like to order today?
+                                <div class="msg-time">09:00</div>
+                            </div>
+                            <div class="msg msg-sent" style="animation-delay: 2.5s;">
+                                I need 20kg of Tomatoes from Musanze and 10kg of Onions.
+                                <div class="msg-time">09:02</div>
+                            </div>
+                            <div class="msg msg-received" style="animation-delay: 4s;">
+                                Great! Total is RWF 8,000 for Tomatoes and RWF 2,800 for Onions. Free delivery to
+                                Kimihurura tomorrow morning. Confirm? 🍅🧅
+                                <div class="msg-time">09:03</div>
+                            </div>
+                            <div class="msg msg-sent" style="animation-delay: 5.5s;">
+                                Confirmed ✅ Paying via MoMo now.
+                                <div class="msg-time">09:05</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Ticker -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-item">Fresh from Musanze</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">Farmers paid same-day</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">Delivered by morning</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">Order via WhatsApp</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">95% goes to farmers</span> <span
+                class="marquee-dot">•</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">Fresh from Musanze</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">Farmers paid same-day</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">Delivered by morning</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">Order via WhatsApp</span> <span
+                class="marquee-dot">•</span>
+            <span class="marquee-item">95% goes to farmers</span>
+        </div>
+    </div>
+
+    <!-- Problem vs Solution Section -->
+    <section class="section problem-section">
+        <div class="container">
+            <div class="text-center reveal" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 class="heading-lg">Cutting out the middleman.</h2>
+                <p class="text-lg">For decades, Rwanda's food system has been broken. Farmers earn pennies while city
+                    buyers pay premium prices. We built ImbutoFresh to fix the chain.</p>
+            </div>
+
+            <div class="flow-diagram reveal reveal-delay-1">
+                <!-- Old Way -->
+                <h4 style="margin-bottom: 2rem; color: #ef4444; font-family: var(--font-sans);">The Old Way: Broken &
+                    Unfair</h4>
+                <div class="flow-row">
+                    <div class="flow-step">
+                        <span class="flow-price">RWF 100</span>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
+                        <h5>Farmer</h5>
+                    </div>
+                    <div class="flow-arrow"><span
+                            style="position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:0.75rem;">Middleman
+                            1</span></div>
+                    <div class="flow-step" style="opacity:0.7;">
+                        <span class="flow-price">RWF 200</span>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                        <h5>Broker</h5>
+                    </div>
+                    <div class="flow-arrow"><span
+                            style="position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:0.75rem;">Middleman
+                            2</span></div>
+                    <div class="flow-step" style="opacity:0.7;">
+                        <span class="flow-price">RWF 300</span>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                        <h5>Market</h5>
+                    </div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-step">
+                        <span class="flow-price">RWF 400</span>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <path d="M16 10a4 4 0 0 1-8 0" />
+                        </svg>
+                        <h5>Buyer</h5>
+                    </div>
+                </div>
+
+                <hr style="margin: 4rem 0; border: none; border-top: 2px dashed rgba(0,0,0,0.1);">
+
+                <!-- ImbutoFresh Way -->
+                <h4 style="margin-bottom: 2rem; color: var(--primary-green); font-family: var(--font-sans);">The
+                    ImbutoFresh Way: Direct & Fair</h4>
+                <div class="flow-row">
+                    <div class="flow-step">
+                        <span class="flow-price good">RWF 250</span>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
+                        <h5>Farmer</h5>
+                        <p style="font-size:0.75rem; color:var(--whatsapp-green); font-weight:bold; margin:0;">+150%
+                            Profit</p>
+                    </div>
+                    <div class="flow-arrow" style="background-color: var(--accent-gold);">
+                        <span
+                            style="position:absolute; top:-25px; left:50%; transform:translateX(-50%); font-weight:bold; color:var(--dark-green); background:white; padding:2px 10px; border-radius:10px; border:1px solid var(--accent-gold);">ImbutoFresh
+                            Platform</span>
+                    </div>
+                    <div class="flow-step highlight">
+                        <span class="flow-price good" style="background-color:white;">RWF 260</span>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <path d="M16 10a4 4 0 0 1-8 0" />
+                        </svg>
+                        <h5>Buyer</h5>
+                        <p style="font-size:0.75rem; color:var(--accent-gold); font-weight:bold; margin:0;">-35% Cost
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="heading-md">The Old Way is Broken</h2>
+                <p class="text-lg">Traditional supply chains in Rwanda lose up to 40% of
+                    produce to post-harvest waste.
+                </p>
+            </div>
+
+            <div class="step-cards reveal reveal-delay-1">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)"
+                        stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <h3>Farmer Broadcasts</h3>
+                    <p class="text-sm">Farmers send an SMS listing what is ready to harvest tomorrow.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)"
+                        stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <h3>Buyer Orders</h3>
+                    <p class="text-sm">Restaurants and buyers browse inventory and order via WhatsApp.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)"
+                        stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <h3>Morning Harvest</h3>
+                    <p class="text-sm">Farmers harvest exactly what was ordered at 5:00 AM.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)"
+                        stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13" />
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                        <circle cx="5.5" cy="18.5" r="2.5" />
+                        <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                    <h3>Fast Delivery</h3>
+                    <p class="text-sm">Our logistics grid brings produce directly to the buyer's kitchen.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;" class="reveal reveal-delay-2">
+                <a href="how-it-works.html" class="btn btn-secondary dark">See Detailed Process</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Split Target Audiences -->
+    <section class="split-section">
+        <!-- For Farmers -->
+        <div class="split-pane split-farmer reveal">
+            <h2 class="heading-lg">Grow more.<br>Keep more.</h2>
+            <p class="text-lg" style="margin: 2rem 0;">We empower Rwandan smallholder farmers by guaranteeing markets
+                before they harvest.</p>
+
+            <ul class="feature-list">
+                <li>
+                    <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg></div>
+                    <div><strong>Higher Incomes:</strong> Earn up to 2.5x more than selling to local brokers.</div>
+                </li>
+                <li>
+                    <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg></div>
+                    <div><strong>Zero Post-Harvest Loss:</strong> Only harvest what is already sold.</div>
+                </li>
+                <li>
+                    <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg></div>
+                    <div><strong>Same-Day Payment:</strong> Get MoMo payments the moment you deliver.</div>
+                </li>
+            </ul>
+            <div style="margin-top: 2rem;">
+                <a href="farmers.html" class="btn btn-primary">Join as Farmer</a>
+            </div>
+        </div>
+
+        <!-- For Buyers -->
+        <div class="split-pane split-buyer reveal reveal-delay-1">
+            <h2 class="heading-lg" style="color: var(--dark-green);">Fresher food.<br>Lower costs.</h2>
+            <p class="text-lg" style="margin: 2rem 0; color: var(--text-dark);">For Kigali's restaurants, hotels, and
+                schools, we provide consistent quality at wholesale prices.</p>
+
+            <ul class="feature-list">
+                <li>
+                    <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg></div>
+                    <div><strong style="color:var(--dark-green);">Unmatched Freshness:</strong> Harvested today, in your
+                        kitchen today.</div>
+                </li>
+                <li>
+                    <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg></div>
+                    <div><strong style="color:var(--dark-green);">Transparent Pricing:</strong> Save 20-30% compared to
+                        Kimironko or Nyabugogo.</div>
+                </li>
+                <li>
+                    <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg></div>
+                    <div><strong style="color:var(--dark-green);">Free Delivery:</strong> Right to your door, exactly
+                        when you need it.</div>
+                </li>
+            </ul>
+            <div style="margin-top: 2rem;">
+                <a href="buyers.html" class="btn btn-secondary dark">Order for Business</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Numbers -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center;">
+                <h2 class="heading-md" style="color: var(--accent-gold);">Our Growing Impact</h2>
+                <p>Rebuilding Rwanda's agricultural economy, step by step.</p>
+            </div>
+
+            <div class="impact-grid reveal reveal-delay-1">
+                <div class="impact-card">
+                    <h2><span class="counter-value" data-target="520">0</span>+</h2>
+                    <p style="color:var(--white); opacity:0.8;">Farmers Onboarded</p>
+                </div>
+                <div class="impact-card">
+                    <h2><span class="counter-value" data-target="3">0</span>x</h2>
+                    <p style="color:var(--white); opacity:0.8;">Average Income Increase</p>
+                </div>
+                <div class="impact-card">
+                    <h2><span class="counter-value" data-target="4">0</span>%</h2>
+                    <p style="color:var(--white); opacity:0.8;">Food Waste (vs 30% industry)</p>
+                </div>
+                <div class="impact-card">
+                    <h2><span class="counter-value" data-target="30">0</span></h2>
+                    <p style="color:var(--white); opacity:0.8;">Districts Covered</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <h2 class="heading-md reveal" style="text-align: center; margin-bottom: 1rem;">Stories from the Field</h2>
+
+            <div class="testimonial-carousel reveal reveal-delay-1" id="homeTestimonials">
+                <div class="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                        </svg>
+                        <p>"Before ImbutoFresh, I lost half my tomatoes because the broker's truck broke down. Now, I
+                            only pick what is sold, and my phone pings with MoMo cash immediately. My kids are back in
+                            school."</p>
+                        <div class="author-info">
+                            <div class="author-avatar"></div>
+                            <div class="author-text" style="text-align: left;">
+                                <h5>Celestin Nkurunziza</h5>
+                                <span>Tomato Farmer, Musanze</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                        </svg>
+                        <p>"As a restaurant owner in Kigali, finding consistent quality was a nightmare. ImbutoFresh
+                            delivers perfect carrots and beans every Tuesday and Friday morning. I save over RWF 50,000
+                            every week."</p>
+                        <div class="author-info">
+                            <div class="author-avatar"></div>
+                            <div class="author-text" style="text-align: left;">
+                                <h5>Diane Uwase</h5>
+                                <span>Restaurant Owner, Kimihurura</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                        </svg>
+                        <p>"This is my first year selling directly without middlemen. It feels empowering to see the
+                            actual price of my potatoes. The WhatsApp bot is so easy to use even on my basic phone."</p>
+                        <div class="author-info">
+                            <div class="author-avatar"></div>
+                            <div class="author-text" style="text-align: left;">
+                                <h5>Alphonsine Mukamana</h5>
+                                <span>Potato Farmer, Nyagatare</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-nav">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <!-- Partners -->
+            <div class="partners-row reveal reveal-delay-2">
+                <div class="partner-logo">MINAGRI</div>
+                <div class="partner-logo">MTN MoMo</div>
+                <div class="partner-logo">RDB Registered</div>
+                <div class="partner-logo">RDAP Partner</div>
+                <div class="partner-logo">World Bank Group</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="padding-bottom: 0;">
+        <div class="container">
+            <div class="newsletter-box reveal">
+                <h2 class="heading-md" style="color: white; margin-bottom: 1rem;">Join the agricultural revolution.</h2>
+                <p>Get weekly updates on seasonal harvests and market prices in Rwanda.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary" style="margin: 0;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+                        <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo"
+                            style="height: 70px; width: auto;">
+                    </a>
+                    <p style="opacity: 0.8; max-width: 300px;">Rwanda's premier farm-to-table marketplace. Connecting
+                        smallholder farmers to buyers directly, bringing fairness and freshness back to food.</p>
+                    <div class="footer-social">
+                        <a href="#"><svg viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                            </svg></a>
+                        <a href="#"><svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg></a>
+                        <a href="#"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="#">Impact Report</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="farmers.html">For Farmers</a></li>
+                        <li><a href="buyers.html">For Buyers</a></li>
+                        <li><a href="produce.html">Live Produce</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <ul style="opacity: 0.8;">
+                        <li>KG 11 Avenue, Kigali, Rwanda</li>
+                        <li>+250 788 000 000</li>
+                        <li>info@imbutofresh.rw</li>
+                    </ul>
+                    <div class="trust-badges">
+                        <div class="trust-badge">RDB Verified</div>
+                        <div class="trust-badge">MTN MoMo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div data-i18n="footer_all_rights">&copy; 2026 ImbutoFresh Ltd. All rights reserved.</div>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/250788000000" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.393.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22.06c-1.571 0-3.1-.409-4.453-1.18l-5.463 1.436 1.467-5.328c-.85-1.401-1.3-3.027-1.3-4.686 0-5.487 4.464-9.952 9.953-9.952 5.485 0 9.946 4.462 9.946 9.952 0 5.49-4.464 9.957-9.953 9.957z" />
+        </svg>
+    </a>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Go to top">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h6v8h4v-8h6z" />
+        </svg>
+    </button>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize internal testimonial carousel
+            if (window.initCarousel) {
+                window.initCarousel('homeTestimonials');
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Buyers - ImbutoFresh</title>
+    <meta name="description"
+        content="Get Rwanda's freshest produce delivered directly to your restaurant, hotel, or school before breakfast.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imbuto-fresh-logo-horizontal.png">
+
+    <style>
+        /* Buyer Types Grid */
+        .buyer-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .buyer-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border-top: 4px solid transparent;
+        }
+
+        .buyer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-top-color: var(--primary-green);
+        }
+
+        .buyer-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(26, 107, 60, 0.1);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Price Comparison Table */
+        .table-container {
+            overflow-x: auto;
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: 3rem;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .price-table th {
+            background-color: var(--dark-green);
+            color: var(--white);
+            font-weight: 600;
+            font-family: var(--font-sans);
+            letter-spacing: 0.5px;
+        }
+
+        .price-table th:first-child {
+            border-top-left-radius: var(--radius-lg);
+        }
+
+        .price-table th:last-child {
+            border-top-right-radius: var(--radius-lg);
+        }
+
+        .price-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-table tbody tr:hover {
+            background-color: rgba(26, 107, 60, 0.02);
+        }
+
+        .price-imbuto {
+            color: var(--primary-green);
+            font-weight: 700;
+            background-color: rgba(37, 211, 102, 0.1);
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+
+        .price-market {
+            color: #ef4444;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        /* Map & Zones */
+        .zones-section {
+            background-color: var(--dark-green);
+            color: var(--white);
+        }
+
+        .map-container {
+            background-color: var(--neutral-cream);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Weekly Produce Teaser */
+        .produce-teaser {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .produce-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform var(--transition-normal);
+        }
+
+        .produce-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-img-placeholder {
+            height: 120px;
+            background-color: var(--neutral-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h4 {
+            margin-bottom: 0.5rem;
+            font-family: var(--font-sans);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: rgba(232, 160, 32, 0.2);
+            color: var(--dark-green);
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: var(--radius-full);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header" id="header" style="background-color: var(--dark-green);">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo" style="height: 80px; width: auto;">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="farmers.html">For Farmers</a>
+                <a href="buyers.html">For Buyers</a>
+                <a href="produce.html">Produce Board</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#register" class="btn btn-primary">Join as Buyer</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="nav-links" style="display:flex; flex-direction: column;">
+            <a href="index.html">Home</a>
+            <a href="farmers.html">For Farmers</a>
+            <a href="buyers.html">For Buyers</a>
+            <a href="produce.html">Produce Board</a>
+            <a href="contact.html">Contact</a>
+            <a href="#register" class="btn btn-primary" style="margin-top: 1rem;">Setup Buyer Account</a>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container reveal">
+            <h1 class="heading-xl">Fresh ingredients.<br><span class="text-gold">No Middlemen.</span></h1>
+            <p class="text-lg">Connecting Rwanda's top hospitality businesses directly to rural producers.
+                Premium quality, delivered within 24 hours.</p>
+            <p class="text-lg" style="max-width: 600px; margin: 0 auto; opacity: 0.9;">Skip the chaos of Kimironko
+                Market. Get premium, farm-direct vegetables delivered to your kitchen doors.</p>
+            <div style="margin-top: 2rem;">
+                <a href="produce.html" class="btn btn-primary">View Today's Board</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyer Types -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center;">
+                <h2 class="heading-md">Tailored for your business</h2>
+            </div>
+
+            <div class="buyer-types reveal reveal-delay-1">
+                <div class="buyer-card">
+                    <div class="buyer-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
+                    </div>
+                    <h3>Restaurants & Hotels</h3>
+                    <p class="text-sm" style="color:var(--text-light); margin-top:1rem;">Consistent supply of Grade-A
+                        vegetables crucial for culinary excellence. Standardized sizing and guaranteed morning
+                        deliveries.</p>
+                </div>
+                <div class="buyer-card">
+                    <div class="buyer-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                    </div>
+                    <h3>Schools & Hospitals</h3>
+                    <p class="text-sm" style="color:var(--text-light); margin-top:1rem;">Bulk purchasing power for
+                        institutional kitchens. Drastically reduce food costs while improving nutritional quality.</p>
+                </div>
+                <div class="buyer-card">
+                    <div class="buyer-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                    </div>
+                    <h3>Households</h3>
+                    <p class="text-sm" style="color:var(--text-light); margin-top:1rem;">We now offer residential
+                        delivery baskets. Get neighborhood group buys organized directly via our WhatsApp integration.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Comparison Table -->
+    <section class="section">
+        <div class="container">
+            <div class="reveal text-center" style="text-align: center;">
+                <h2 class="heading-md">Why pay retail?</h2>
+                <p>Average prices in Kigali vs ImbutoFresh direct sourcing (Updated March 2026)</p>
+            </div>
+
+            <div class="table-container reveal reveal-delay-1">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Produce (per Kg)</th>
+                            <th>Kimironko Market</th>
+                            <th>Nyabugogo Market</th>
+                            <th>ImbutoFresh <span
+                                    style="font-size:0.75rem; font-weight:normal; background:var(--accent-gold); color:var(--dark-green); padding:2px 6px; border-radius:10px; margin-left:5px;">Avg
+                                    Savings 25%</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tomatoes (Grade A)</strong></td>
+                            <td><span class="price-market">RWF 350</span></td>
+                            <td><span class="price-market">RWF 320</span></td>
+                            <td><span class="price-imbuto">RWF 260</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Irish Potatoes (Kinigi)</strong></td>
+                            <td><span class="price-market">RWF 210</span></td>
+                            <td><span class="price-market">RWF 190</span></td>
+                            <td><span class="price-imbuto">RWF 150</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Red Onions</strong></td>
+                            <td><span class="price-market">RWF 380</span></td>
+                            <td><span class="price-market">RWF 350</span></td>
+                            <td><span class="price-imbuto">RWF 280</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fresh Beans</strong></td>
+                            <td><span class="price-market">RWF 420</span></td>
+                            <td><span class="price-market">RWF 400</span></td>
+                            <td><span class="price-imbuto">RWF 320</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Carrots</strong></td>
+                            <td><span class="price-market">RWF 250</span></td>
+                            <td><span class="price-market">RWF 230</span></td>
+                            <td><span class="price-imbuto">RWF 180</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bananas (Cooking)</strong></td>
+                            <td><span class="price-market">RWF 280</span></td>
+                            <td><span class="price-market">RWF 250</span></td>
+                            <td><span class="price-imbuto">RWF 200</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sweet Potatoes</strong></td>
+                            <td><span class="price-market">RWF 200</span></td>
+                            <td><span class="price-market">RWF 180</span></td>
+                            <td><span class="price-imbuto">RWF 130</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maize (Cob)</strong></td>
+                            <td><span class="price-market">RWF 180</span></td>
+                            <td><span class="price-market">RWF 160</span></td>
+                            <td><span class="price-imbuto">RWF 120</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="text-align:center; font-size:0.875rem; color:var(--text-light); margin-top:1rem;"></p>
+        </div>
+    </section>
+
+    <!-- Visual Grid Preview -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="reveal" style="display:flex; justify-content:space-between; align-items:flex-end;">
+                <div>
+                    <h2 class="heading-md">Current Week's Harvest</h2>
+                    <p>Orders close at 5:00 PM the day before delivery.</p>
+                </div>
+                <a href="produce.html" class="btn btn-secondary dark" style="display:none;">View Full Board</a>
+            </div>
+
+            <div class="produce-teaser reveal reveal-delay-1">
+                <!-- Item 1 -->
+                <div class="produce-card">
+                    <div class="card-img-placeholder">🍅</div>
+                    <div class="card-body">
+                        <span class="badge">Musanze Farms</span>
+                        <h4>Tomatoes</h4>
+                        <p style="color:var(--primary-green); font-weight:bold; font-size:1.25rem; margin:0;">RWF 260
+                            <span style="font-size:0.875rem; font-weight:normal; color:var(--text-light)">/ kg</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="produce-card">
+                    <div class="card-img-placeholder">🥕</div>
+                    <div class="card-body">
+                        <span class="badge">Nyagatare Farms</span>
+                        <h4>Carrots</h4>
+                        <p style="color:var(--primary-green); font-weight:bold; font-size:1.25rem; margin:0;">RWF 180
+                            <span style="font-size:0.875rem; font-weight:normal; color:var(--text-light)">/ kg</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="produce-card">
+                    <div class="card-img-placeholder">🥔</div>
+                    <div class="card-body">
+                        <span class="badge">Rubavu Farms</span>
+                        <h4>Irish Potatoes</h4>
+                        <p style="color:var(--primary-green); font-weight:bold; font-size:1.25rem; margin:0;">RWF 150
+                            <span style="font-size:0.875rem; font-weight:normal; color:var(--text-light)">/ kg</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="produce-card">
+                    <div class="card-img-placeholder">🧅</div>
+                    <div class="card-body">
+                        <span class="badge">Musanze Farms</span>
+                        <h4>Red Onions</h4>
+                        <p style="color:var(--primary-green); font-weight:bold; font-size:1.25rem; margin:0;">RWF 280
+                            <span style="font-size:0.875rem; font-weight:normal; color:var(--text-light)">/ kg</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="produce.html" class="btn btn-primary">Open Live Produce Board</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Zones & Info -->
+    <section class="section zones-section">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="map-container reveal">
+                <!-- Abstract Map SVG for Kigali Delivery Zones -->
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <defs>
+                        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(26, 107, 60, 0.1)"
+                                stroke-width="0.5" />
+                        </pattern>
+                    </defs>
+                    <rect width="100" height="100" fill="url(#grid)" />
+
+                    <!-- Kigali Central Area -->
+                    <path d="M40,30 Q60,20 70,40 T60,70 Q40,80 30,50 Z" fill="rgba(37, 211, 102, 0.2)"
+                        stroke="var(--primary-green)" stroke-width="1" />
+
+                    <!-- Nodes -->
+                    <circle cx="45" cy="40" r="3" fill="var(--dark-green)" />
+                    <text x="45" y="35" font-size="4" font-family="sans-serif" fill="var(--dark-green)"
+                        text-anchor="middle" font-weight="bold">Nyarugenge</text>
+
+                    <circle cx="60" cy="45" r="3" fill="var(--dark-green)" />
+                    <text x="60" y="40" font-size="4" font-family="sans-serif" fill="var(--dark-green)"
+                        text-anchor="middle" font-weight="bold">Gasabo</text>
+
+                    <circle cx="50" cy="60" r="3" fill="var(--dark-green)" />
+                    <text x="50" y="66" font-size="4" font-family="sans-serif" fill="var(--dark-green)"
+                        text-anchor="middle" font-weight="bold">Kicukiro</text>
+                </svg>
+            </div>
+
+            <div class="reveal reveal-delay-1">
+                <h2 class="heading-lg" style="color:var(--accent-gold);">Logistics</h2>
+                <ul style="margin-top: 2rem;">
+                    <li style="margin-bottom: 1.5rem;">
+                        <strong style="display:block; font-size:1.25rem;">Delivery Days</strong>
+                        <span style="opacity:0.8;">Tuesdays and Fridays. Morning routes (6:00 AM - 9:00 AM) reserved for
+                            hospitality clients to guarantee prep times.</span>
+                    </li>
+                    <li style="margin-bottom: 1.5rem;">
+                        <strong style="display:block; font-size:1.25rem;">Coverage Map</strong>
+                        <span style="opacity:0.8;">We deliver everywhere within the highlighted Kigali city limits
+                            (Gasabo, Nyarugenge, Kicukiro).</span>
+                    </li>
+                    <li>
+                        <strong style="display:block; font-size:1.25rem;">Payment Terms</strong>
+                        <span style="opacity:0.8;">Pre-pay via MoMo/Bank Transfer before dispatch, or apply for our
+                            Net-14 business credit terms (restaurants/hotels only). Minimum order for free delivery: RWF
+                            15,000.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyer Registration Form -->
+    <section class="section" id="register">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="heading-md">How it works for buyers</h2>
+            </div>
+            <p>Complete this form to start receiving weekly inventory lists via WhatsApp.</p>
+
+            <div style="background-color: var(--white); padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); max-width: 600px; margin: 0 auto;"
+                class="reveal reveal-delay-1">
+
+                <form class="wa-form">
+                    <input type="hidden" name="type" value="New_Buyer_Registration">
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label
+                            style="display:block; margin-bottom:0.5rem; font-weight:600; color:var(--dark-green);">Business
+                            Name</label>
+                        <input type="text" name="Business_Name"
+                            style="width:100%; padding:0.875rem 1rem; border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); font-family:var(--font-sans);"
+                            required placeholder="E.g., Kigali Serena Hotel">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label
+                            style="display:block; margin-bottom:0.5rem; font-weight:600; color:var(--dark-green);">Contact
+                            Person Name</label>
+                        <input type="text" name="Contact_Name"
+                            style="width:100%; padding:0.875rem 1rem; border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); font-family:var(--font-sans);"
+                            required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label
+                            style="display:block; margin-bottom:0.5rem; font-weight:600; color:var(--dark-green);">WhatsApp
+                            Number</label>
+                        <input type="tel" name="WhatsApp_Phone"
+                            style="width:100%; padding:0.875rem 1rem; border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); font-family:var(--font-sans);"
+                            required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label
+                            style="display:block; margin-bottom:0.5rem; font-weight:600; color:var(--dark-green);">Type
+                            of Buyer</label>
+                        <select name="Buyer_Type"
+                            style="width:100%; padding:0.875rem 1rem; border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); font-family:var(--font-sans);"
+                            required>
+                            <option value="">Select Type</option>
+                            <option value="Restaurant/Cafe">Restaurant/Cafe</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="School/Hospital">School/Hospital</option>
+                            <option value="Household/Individual">Household/Individual</option>
+                            <option value="Supermarket">Supermarket</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label
+                            style="display:block; margin-bottom:0.5rem; font-weight:600; color:var(--dark-green);">Delivery
+                            Address / Neighborhood</label>
+                        <input type="text" name="Address"
+                            style="width:100%; padding:0.875rem 1rem; border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); font-family:var(--font-sans);"
+                            required placeholder="E.g., Kimihurura, near...">
+                    </div>
+
+                    <button type="submit" class="btn btn-whatsapp" style="width: 100%; margin-top: 1rem;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="margin-right: 8px;">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        Send Registration via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+                        <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo"
+                            style="height: 70px; width: auto;">
+                    </a>
+                    <p style="opacity: 0.8; max-width: 300px;">Rwanda's premier farm-to-table marketplace. Connecting
+                        smallholder farmers to buyers directly, bringing fairness and freshness back to food.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Browse Live Board</h3>
+                    <p>Check real-time availability and prices on our public produce board.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Place Order</h3>
+                    <p>Register your interest via WhatsApp or our secure portal.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Next-Day Delivery</h3>
+                    <p>Produce harvested today is at your door tomorrow morning.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="farmers.html">For Farmers</a></li>
+                        <li><a href="buyers.html">For Buyers</a></li>
+                        <li><a href="produce.html">Live Produce</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <ul style="opacity: 0.8;">
+                        <li>KG 11 Avenue, Kigali</li>
+                        <li>+250 788 000 000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ImbutoFresh Ltd. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/250788000000" target="_blank" class="floating-whatsapp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.393.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22.06c-1.571 0-3.1-.409-4.453-1.18l-5.463 1.436 1.467-5.328c-.85-1.401-1.3-3.027-1.3-4.686 0-5.487 4.464-9.952 9.953-9.952 5.485 0 9.946 4.462 9.946 9.952 0 5.49-4.464 9.957-9.953 9.957z" />
+        </svg>
+    </a>
+
+    <button class="back-to-top" id="backToTop"><svg viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h6v8h4v-8h6z" />
+        </svg></button>
+
+    <script src="main.js"></script>
+    <script src="airtable-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buyerForm = document.querySelector('.wa-form');
+            if (buyerForm) {
+                buyerForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    // Show loading state
+                    const submitBtn = buyerForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Creating Account...';
+
+                    try {
+                        const formData = new FormData(buyerForm);
+                        const businessName = formData.get('Business_Name');
+                        const contactName = formData.get('Contact_Name');
+                        const phone = formData.get('WhatsApp_Phone');
+                        const buyerType = formData.get('Buyer_Type');
+                        const address = formData.get('Address');
+
+                        const data = {
+                            "Business_Name": businessName,
+                            "Contact_Person": contactName,
+                            "Phone": phone,
+                            "MoMo_Number": phone, // Default
+                            "Buyer_Type": buyerType,
+                            "Delivery_Address": address,
+                            "Registration_Date": new Date().toISOString().split('T')[0],
+                            "Status": "Active"
+                        };
+
+                        await submitToAirtable('BUYERS', data);
+
+                        // Success redirect to WhatsApp
+                        const waText = encodeURIComponent(`I just registered as a buyer on ImbutoFresh!%0A%0A*Business:* ${businessName}%0A*Contact:* ${contactName}`);
+                        const waLink = `https://wa.me/250788000000?text=${waText}`;
+
+                        buyerForm.innerHTML = `
+                            <div style="text-align: center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">🚀</div>
+                                <h3 style="color: var(--primary-green); margin-bottom: 1rem;">Account Created!</h3>
+                                <p>Data synced to Airtable. Finalizing your registration via WhatsApp...</p>
+                                <a href="${waLink}" class="btn btn-whatsapp" style="margin-top: 1.5rem; display: inline-block;">Continue to WhatsApp</a>
+                            </div>
+                        `;
+
+                        // Auto-redirect after 2 seconds
+                        setTimeout(() => {
+                            window.location.href = waLink;
+                        }, 2000);
+
+                    } catch (error) {
+                        console.error(error);
+                        alert('Something went wrong: ' + error.message);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+# ImbutoFresh Website Implementation Plan
+
+The objective is to build a $500,000-startup-level agri-tech marketplace frontend using pure HTML5, CSS3, and Vanilla JavaScript, competing with international platforms.
+
+## Proposed Architecture
+The website will be created in the `c:\Users\hp\OneDrive\Desktop\imbuto fresh` workspace, utilizing a modular file structure without build tools.
+
+### Design System (CSS)
+- **Colors**: Deep forest green (`#1A6B3C`), Harvest gold (`#E8A020`), Dark Background (`#0D3D22`), Warm cream (`#F7F3EC`), WhatsApp Green (`#25D366`).
+- **Typography**: Playfair Display (Serif, Headlines) & DM Sans (Body).
+- **Features**: Smooth scroll, CSS variables for theming, elegant micro-animations (hovering, glassmorphism, pulses), sticky nav, fully responsive grid/flexbox layouts.
+
+### JavaScript Interactivity
+- Scroll-reveals using `IntersectionObserver`.
+- Counting animations for impact metrics.
+- Form submissions intercepted and reformatted into WhatsApp API links (`wa.me`).
+- Mobile hamburger menu and Testimonial Carousels.
+
+## Proposed Changes
+
+### Core Assets
+#### [NEW] [styles.css](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/styles.css)
+Will contain all CSS custom properties, global styles, typography, layout classes, responsive breakpoints, and animations.
+
+#### [NEW] [main.js](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/main.js)
+Will contain modular functions for header scroll tracking, scroll-reveal initialization, FAQ accumulators, numeric counters, and WhatsApp form translation.
+
+### HTML Pages
+#### [NEW] [index.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/index.html)
+Home page with dynamic hero section, marquee ticker, visual diagrams, farmer/buyer highlights, counters, and testimonials.
+
+#### [NEW] [how-it-works.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/how-it-works.html)
+Process breakdowns with step-by-step UI flows, WhatsApp mockup visual guide, and interactive FAQ.
+
+#### [NEW] [farmers.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/farmers.html)
+Income comparison charts, dashboard mockup, registration forms bridging to WhatsApp, map highlights.
+
+#### [NEW] [buyers.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/buyers.html)
+Buyer segmented offerings, price comparison tables, delivery maps, and custom produce showcase for the current week.
+
+#### [NEW] [about.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/about.html)
+Mission/Vision cards, company timeline, interactive stats, certificates & trust badges.
+
+#### [NEW] [produce.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/produce.html)
+Live board mimicking an inventory. Functional frontend filter combining product type & region, WhatsApp-integrated checkout buttons.
+
+#### [NEW] [contact.html](file:///c:/Users/hp/OneDrive/Desktop/imbuto%20fresh/contact.html)
+Contact routing directly into specified pre-filled WhatsApp templates, maps, and social networks.
+
+## Verification Plan
+1. **Visual Testing**: Verify colors, typography, and responsive layout scaling across Mobile (320px+), Tablet (768px+), and Desktop (1024px+).
+2. **Interactive Testing**: Test all anchor mappings, form-to-WhatsApp URL generation (verifying `wa.me/250788000000?text=...` outputs), and counter animations.
+3. **Performance**: Verify pure HTML/CSS/JS load properly without external scripts blocking render (aside from Google Fonts).

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - ImbutoFresh</title>
+    <meta name="description"
+        content="Learn how ImbutoFresh connects Rwandan farmers directly with buyers through our 24-hour farm-to-table platform.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imbuto-fresh-logo-horizontal.png">
+
+    <style>
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50px;
+            height: 100%;
+            width: 4px;
+            background: rgba(26, 107, 60, 0.1);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 100px;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInRight 0.5s ease forwards;
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .timeline-item:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .timeline-item:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .timeline-item:nth-child(4) {
+            animation-delay: 0.7s;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 30px;
+            top: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            color: var(--dark-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 0 8px var(--white);
+        }
+
+        .timeline-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 15px;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid var(--white);
+        }
+
+        .timeline-content h3 {
+            font-family: var(--font-sans);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline.buyer-timeline .timeline-icon {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* WhatsApp Demo Custom */
+        .wa-demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .wa-feature-list li {
+            margin-bottom: 2rem;
+        }
+
+        .wa-feature-list h4 {
+            margin-bottom: 0.5rem;
+            font-family: var(--font-sans);
+        }
+
+        /* FAQ Styles */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-md);
+            background-color: var(--white);
+            overflow: hidden;
+        }
+
+        .faq-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark-green);
+            transition: background-color var(--transition-fast);
+        }
+
+        .faq-header:hover {
+            background-color: var(--neutral-cream);
+        }
+
+        .faq-icon {
+            transition: transform var(--transition-fast);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: var(--accent-gold);
+        }
+
+        .faq-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal), padding var(--transition-normal);
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-content {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        /* Video Placeholder */
+        .video-section {
+            background-image: linear-gradient(rgba(13, 61, 34, 0.8), rgba(13, 61, 34, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 8rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-green);
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            box-shadow: 0 0 0 15px rgba(232, 160, 32, 0.3);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 25px rgba(232, 160, 32, 0.2);
+        }
+
+        .play-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-icon {
+                left: 0;
+            }
+
+            .timeline-item {
+                padding-left: 60px;
+            }
+
+            .wa-demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-content::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Setup -->
+    <header class="header" id="header" style="background-color: var(--dark-green);">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo" style="height: 80px; width: auto;">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="farmers.html">For Farmers</a>
+                <a href="buyers.html">For Buyers</a>
+                <a href="produce.html">Produce Board</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="buyers.html" class="btn btn-primary">Order Now</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="farmers.html">For Farmers</a>
+        <a href="buyers.html">For Buyers</a>
+        <a href="produce.html">Produce Board</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container reveal">
+            <h1 class="heading-xl">How it Works</h1>
+            <p class="text-lg" style="max-width: 600px; margin: 0 auto; opacity: 0.9;">Fairness in every step.
+                Connecting soil to soul through technology.</p>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container reveal">
+            <div class="play-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
+            </div>
+            <h2 class="heading-md">Watch the 2-minute overview</h2>
+            <p>See exactly how produce moves from Musanze to Kigali overnight.</p>
+        </div>
+    </section>
+
+    <!-- Farmer Timeline Section -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal">
+                <span
+                    style="color:var(--primary-green); font-weight:bold; letter-spacing:1px; text-transform:uppercase;">The
+                    Supply Side</span>
+                <h2 class="heading-md">The Farmer's Journey</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-content">
+                        <h3>Broadcast Availability (12:00 PM)</h3>
+                        <p>Farmers use SMS or WhatsApp to send their list of ready-to-harvest crops to the ImbutoFresh
+                            system. Example: "Tomatoes 100kg ready tomorrow."</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-content">
+                        <h3>Receive Confirmation (6:00 PM)</h3>
+                        <p>Once orders are aggregated from Kigali buyers, the farmer receives an exact harvest order.
+                            They know exactly how much to pick and the exact price they will be paid, guaranteeing zero
+                            waste.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-content">
+                        <h3>Harvest & Drop-off (5:00 AM)</h3>
+                        <p>Farmers harvest early in the morning and bring the exact requested amount to their local
+                            ImbutoFresh verification center or collection point.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-content">
+                        <h3>Instant MoMo Payment (8:00 AM)</h3>
+                        <p>As soon as the collection center weighs and verifies the quality of the produce, payment is
+                            instantly sent to the farmer's MTN Mobile Money account. No waiting weeks for brokers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyer Timeline Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center reveal">
+                <span
+                    style="color:var(--accent-gold); font-weight:bold; letter-spacing:1px; text-transform:uppercase;">The
+                    Demand Side</span>
+                <h2 class="heading-md">The Buyer's Journey</h2>
+            </div>
+
+            <div class="timeline buyer-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-content">
+                        <h3>Browse Produce (2:00 PM)</h3>
+                        <p>Restaurants and hotels review the digital produce board listing what farmers in various
+                            districts have available for the next day's harvest. Prices are transparent and fixed.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-content">
+                        <h3>Place Order (Before 5:00 PM)</h3>
+                        <p>Buyers place bulk orders via our WhatsApp bot or online order form. The system aggregates
+                            these orders and distributes harvest requests to the farmers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-content">
+                        <h3>Overnight Logistics (Night)</h3>
+                        <p>ImbutoFresh's dedicated transport fleet collects the freshly harvested produce from rural
+                            districts and transports it to Kigali sorting centers overnight.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-content">
+                        <h3>Morning Delivery (Before 9:00 AM)</h3>
+                        <p>Fresh produce arrives at the buyer's kitchen immediately ready for prep. Buyers pay via bank
+                            transfer, MoMo, or approved credit line.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Integration Demo -->
+    <section class="section section-dark">
+        <div class="container wa-demo-grid">
+            <div class="reveal">
+                <h2 class="heading-md" style="color:var(--whatsapp-green);">Powered by WhatsApp</h2>
+                <p class="text-lg" style="margin-bottom: 2rem;">We built our technology on the platforms Rwandans
+                    already use daily. No new apps to learn, no passwords to remember.</p>
+
+                <ul class="wa-feature-list">
+                    <li>
+                        <h4 style="color:white;">Automated Ordering</h4>
+                        <p style="opacity:0.8;">Our bot understands natural language. Just type what you need and we
+                            build the cart.</p>
+                    </li>
+                    <li>
+                        <h4 style="color:white;">Live Notifications</h4>
+                        <p style="opacity:0.8;">Get instant alerts when your delivery truck is 15 minutes away from your
+                            restaurant.</p>
+                    </li>
+                    <li>
+                        <h4 style="color:white;">Digital Receipts</h4>
+                        <p style="opacity:0.8;">Invoices and MoMo payment links are sent directly in chat for easy
+                            bookkeeping.</p>
+                    </li>
+                </ul>
+                <a href="https://wa.me/250788000000?text=Hello%20ImbutoFresh!%20Show%20me%20a%20demo." target="_blank"
+                    class="btn btn-whatsapp" style="margin-top: 1rem;">Try the Demo Bot</a>
+            </div>
+
+            <div class="reveal reveal-delay-2" style="display:flex; justify-content:center;">
+                <div
+                    style="width:300px; height:600px; background:#111; border-radius:35px; border:10px solid #333; overflow:hidden; position:relative;">
+                    <!-- WA Header -->
+                    <div
+                        style="background:#075E54; padding:25px 15px 10px; color:white; display:flex; gap:10px; align-items:center;">
+                        <div style="width:30px; height:30px; background:white; border-radius:50%;"></div>
+                        <div>
+                            <div style="font-weight:bold; font-size:14px;">ImbutoFresh Bot</div>
+                            <div style="font-size:11px; opacity:0.8;">online</div>
+                        </div>
+                    </div>
+                    <!-- WA BG -->
+                    <div
+                        style="background:#efeae2; height:100%; padding:15px; display:flex; flex-direction:column; gap:10px; font-family:sans-serif;">
+                        <div
+                            style="background:white; padding:8px 12px; border-radius:8px; align-self:flex-start; font-size:13px; max-width:85%; border-top-left-radius:0;">
+                            Welcome back, Kigali Serena. Here's what's fresh for tomorrow: <br><br>1. Tomatoes (RWF
+                            260/kg)<br>2. Onions (RWF 280/kg)<br>3. Carrots (RWF 180/kg)<br><br>Reply with item name and
+                            quantity.
+                        </div>
+                        <div
+                            style="background:#dcf8c6; padding:8px 12px; border-radius:8px; align-self:flex-end; font-size:13px; max-width:85%; border-top-right-radius:0;">
+                            20kg Tomatoes, 15kg Carrots
+                        </div>
+                        <div
+                            style="background:white; padding:8px 12px; border-radius:8px; align-self:flex-start; font-size:13px; max-width:85%; border-top-left-radius:0;">
+                            Order Confirmed! 🚚<br>Total: RWF 7,900<br>Delivery: Tomorrow 08:30 AM.<br><br><a href="#"
+                                style="color:#0284c7;">Pay via MoMo Link</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background-color: var(--neutral-cream);">
+        <div class="container">
+            <div class="text-center reveal" style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="heading-md">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-container reveal reveal-delay-1">
+
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>How does ImbutoFresh ensure quality?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>All produce passes through our district collection centers where it is manually inspected,
+                            graded, and weighed. We only accept Grade A produce for our hospitality clients. Because it
+                            is delivered within 24 hours of harvest, there is no spoilage during transport.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Do farmers pay to join the platform?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>No. Registration for farmers is completely free. ImbutoFresh makes its margin purely on the
+                            wholesale transaction by optimizing the logistics chain, ensuring the farmer keeps exactly
+                            the price agreed upon with zero deductions.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>What are the minimum order quantities for buyers?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>Currently, the minimum total order value for free delivery in Kigali is RWF 15,000. Orders
+                            below this amount will incur a small flat-rate delivery fee of RWF 2,000.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>What days do you deliver?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>We do major harvest runs and deliveries every Tuesday and Friday morning. Orders must be
+                            submitted by 5:00 PM the previous day (Monday and Thursday) so farmers can harvest the fresh
+                            crops.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Which districts are currently covered by the farmer network?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="faq-content">
+                        <p>Our farmer networks are active in Musanze, Nyagatare, Rubavu, Gicumbi, and Huye. We are
+                            expanding to 5 more districts by the end of 2026.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p>Still have questions?</p>
+                <a href="contact.html" class="btn btn-secondary dark" style="margin-top: 1rem;">Contact Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer Reused -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+                        <img src="imbuto-fresh-logo-horizontal.png" alt="ImbutoFresh Logo"
+                            style="height: 70px; width: auto;">
+                    </a>
+                    <p style="opacity: 0.8; max-width: 300px;">Rwanda's premier
+                        farm-to-table marketplace. Connecting
+                        smallholder farmers to buyers directly, bringing fairness and freshness back to food.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="farmers.html">For Farmers</a></li>
+                        <li><a href="buyers.html">For Buyers</a></li>
+                        <li><a href="produce.html">Live Produce</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <ul style="opacity: 0.8;">
+                        <li>KG 11 Avenue, Kigali</li>
+                        <li>+250 788 000 000</li>
+                    </ul>
+                    <div class="trust-badges">
+                        <div class="trust-badge">RDB Verified</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ImbutoFresh Ltd. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/250788000000" target="_blank" class="floating-whatsapp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.393.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22.06c-1.571 0-3.1-.409-4.453-1.18l-5.463 1.436 1.467-5.328c-.85-1.401-1.3-3.027-1.3-4.686 0-5.487 4.464-9.952 9.953-9.952 5.485 0 9.946 4.462 9.946 9.952 0 5.49-4.464 9.957-9.953 9.957z" />
+        </svg>
+    </a>
+
+    <button class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h6v8h4v-8h6z" />
+        </svg>
+    </button>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.initFAQ) window.initFAQ();
+        });
+    </script>
+</body>
+
+</html>
